@@ -52,7 +52,7 @@ sudo docker compose exec -T vectortunich python - < pruebas/humo.py
 2. **Detectar:** toda la ortofoto o un recuadro. El recuadro tarda menos y se puede repetir en otras zonas.
 3. **Limpiar:** ajusta el largo mínimo y selecciona con pincel, recuadro o mano alzada para eliminar. El grosor del pincel va desde un clic hasta 150 píxeles: arrástralo y selecciona lo que toque. También puedes agregar o quitar piedras directo, y reiniciar la limpieza.
 4. **Clasificar:** delimita una o varias estructuras. Lo de adentro que alcance el largo indicado pasa al código de muro y el resto queda en el de relleno. Corrige a mano con los botones o las teclas 1 a 9. Si tu glosario tiene más códigos, agrégalos desde la lista; se guardan con el dibujo. Lo corregido a mano ya no cambia.
-5. **Cuadrícula:** marca los cuadros excavados sobre la cuadrícula UTM.
+5. **Cuadrícula:** marca los cuadros excavados sobre la cuadrícula UTM. Si la excavación no se trazó al norte, escribe el giro, alinéala con dos vértices (la distancia se clava en 1, 1.5, 2, 3 o 4 m) o arrástrala a su lugar.
 6. **Exportar:** `.dxf` (AutoCAD lo abre directamente) o `.gpkg`.
 
 Atajos: rueda para acercar; botón derecho o barra espaciadora para mover; Mayús para sumar con recuadro o mano alzada; Ctrl con el pincel para quitar de la selección; Supr elimina; Esc quita la selección; Ctrl+Z y Ctrl+Y.

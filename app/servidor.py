@@ -241,7 +241,7 @@ def guardar(pid: str, v: dict):
 def final(c):
     """Geometrias finales en UTM, tal como se ven en pantalla."""
     m = lee(c / 'meta.json'); P = lee(c / 'piedras.json', []); E = ediciones(c) or {}
-    fuera = set(E.get('eliminadas', [])); K = E.get('clases', {}); mn = float(E.get('minimo', 0)) * 10; paso = float(E.get('paso', 2)); L = []
+    fuera = set(E.get('eliminadas', [])); K = E.get('clases', {}); mn = float(E.get('minimo', 0)) * 10; paso = float(E.get('paso', 2)); giro = float(E.get('giro') or 0); org = E.get('origen'); L = []
     from shapely.affinity import affine_transform
     for i, q in enumerate(P):
         if i in fuera: continue
@@ -250,7 +250,8 @@ def final(c):
         if g.is_empty: continue
         k = K.get(str(i)); L.append((k if k in glosario.CLASES else glosario.RELLENO, affine_transform(g, [1, 0, 0, -1, m['x0'], m['y1']])))
     U = [box(a * paso, b * paso, (a + 1) * paso, (b + 1) * paso) for a, b in E.get('cuadros', [])]
-    return m, L, U, exportar.reticula([g for _, g in L] + U, paso) if E.get('reticula', True) else []
+    if giro or org: U = [affine_transform(u, exportar.ejes(giro, org)[0]) for u in U]
+    return m, L, U, exportar.reticula([g for _, g in L] + U, paso, giro, org) if E.get('reticula', True) else []
 
 
 @app.get('/api/p/{pid}/exportar/{f}')

@@ -54,7 +54,7 @@ Button names are given in Spanish, as they appear on screen.
 2. **Detect** (*Detectar*): the whole orthomosaic or a rectangle. A rectangle is faster, and you can repeat it in other areas.
 3. **Clean up** (*Limpiar*): set the minimum stone length, then select stones with the brush, rectangle or lasso and delete them. The brush goes from a single click to 150 pixels. You can also add or remove stones directly, or start the clean-up over.
 4. **Classify** (*Clasificar*): outline one or more structures. Stones inside that reach the given length get the wall code, and the rest get the fill code. Correct them by hand with the buttons or keys 1 to 9; manual changes are kept.
-5. **Grid** (*Cuadrícula*): mark the excavated squares on the UTM grid.
+5. **Grid** (*Cuadrícula*): mark the excavated squares on the UTM grid. If the excavation was not laid out to the north, enter the rotation, align the grid with two vertices (the distance snaps to 1, 1.5, 2, 3 or 4 m) or drag it into place.
 6. **Export** (*Exportar*): `.dxf`, for AutoCAD and other CAD software, or `.gpkg`, for GIS.
 
 Shortcuts: wheel to zoom; right button or space bar to pan; Shift to add with the rectangle or lasso; Ctrl with the brush to deselect; Delete to remove; Esc to clear the selection; Ctrl+Z and Ctrl+Y.

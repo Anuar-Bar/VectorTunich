@@ -5,10 +5,20 @@ from ezdxf.colors import aci2rgb
 from glosario import CUADRO, LAYERS, RETICULA
 
 
-def reticula(geoms, paso):
-    """Lineas en multiplos del paso (UTM) que cubren todo el dibujo."""
+def ejes(giro=0, origen=None):
+    """Matrices de shapely (a UTM, a la cuadricula). Giro en grados desde el norte, positivo hacia el este; sin origen, multiplos UTM."""
+    t = np.radians(giro); c, s = float(np.cos(t)), float(np.sin(t)); x, y = origen or (0, 0)
+    return [c, s, -s, c, x, y], [c, -s, s, c, y * s - x * c, -x * s - y * c]
+
+
+def reticula(geoms, paso, giro=0, origen=None):
+    """Lineas de la cuadricula que cubren todo el dibujo."""
     if not geoms:
         return []
+    if giro or origen:
+        from shapely.affinity import affine_transform
+        (a, b, d, e, x, y), inv = ejes(giro, origen); f = lambda p: (a * p[0] + b * p[1] + x, d * p[0] + e * p[1] + y)
+        return [(f(p), f(q)) for p, q in reticula([affine_transform(g, inv) for g in geoms], paso)]
     b = np.array([g.bounds for g in geoms]); x0, y0 = np.floor(b[:, :2].min(0) / paso) * paso; x1, y1 = np.ceil(b[:, 2:].max(0) / paso) * paso
     n, m = round((x1 - x0) / paso) + 1, round((y1 - y0) / paso) + 1
     return [((float(x0 + i * paso), float(y0)), (float(x0 + i * paso), float(y1))) for i in range(n)] + \
