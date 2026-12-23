@@ -1,0 +1,11 @@
+ezdxf==1.4.5
+fastapi==0.168.4
+numpy==2.5.5
+opencv-python==5.1.0.95
+pillow==13.0.0
+pyogrio==0.13.0
+rasterio==1.5.2
+shapely==2.2.0
+starlette==1.11.2
+ultralytics==8.4.253
+uvicorn==0.58.0

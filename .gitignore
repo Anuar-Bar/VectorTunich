@@ -1,0 +1,16 @@
+# nada de datos del proyecto en el repositorio
+datos/*
+entrada/*
+!datos/.gitkeep
+!entrada/.gitkeep
+*.gpkg
+*.tif
+*.tiff
+*.dxf
+*.dwg
+*.npy
+*.pt
+modelos/
+.env
+.docker/
+__pycache__/

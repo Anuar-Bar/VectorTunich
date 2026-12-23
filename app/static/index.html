@@ -1,0 +1,20 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VectorTunich</title><link rel="stylesheet" href="estilo.css"></head><body>
+<main id="inicio">
+  <section id="cargar"><h1>Nuevo dibujo</h1>
+    <label for="nid">ID del dibujo</label><input id="nid" placeholder="T1_00001" autocomplete="off" spellcheck="false" maxlength="41">
+    <label class="soltar" id="soltar"><input type="file" id="archivo" accept=".gpkg,.tif,.tiff"><b>Elige la ortofoto o suéltala aquí</b><span>GeoPackage (.gpkg) o GeoTIFF (.tif, .tiff), en UTM</span></label>
+    <div id="subida" hidden><progress id="psub" max="1"></progress><span id="tsub"></span></div>
+    <p id="einicio" class="error" role="alert"></p>
+    <details id="serv"><summary>Abrir desde la carpeta del servidor</summary><div id="ruta"></div><ul id="arbol"></ul></details>
+  </section>
+  <section id="recientes"><h2>Dibujos</h2><ul id="lista"></ul></section>
+</main>
+<div id="taller" hidden>
+  <header><button id="volver" class="plano">Dibujos</button><strong id="tid" title="Cambiar el ID"></strong><span id="guardado"></span><span class="hueco"></span>
+    <button id="deshacer" class="plano" title="Ctrl+Z">Deshacer</button><button id="rehacer" class="plano" title="Ctrl+Y">Rehacer</button>
+    <label class="chk"><input type="checkbox" id="vorto" checked>Ortofoto</label><label class="chk"><input type="checkbox" id="vrell" checked>Relleno</label><button id="encuadrar" class="plano">Ver todo</button></header>
+  <nav id="pasos"></nav><aside id="panel"></aside>
+  <div id="lienzo"><canvas id="c" tabindex="0" aria-label="Plano"></canvas><div id="circ" hidden></div><div id="coord"></div><div id="aviso" role="status"></div></div>
+</div>
+<dialog id="dlg"><form method="dialog"><p id="dtx"></p><input id="din" autocomplete="off" spellcheck="false"><menu><button value="no" class="plano" formnovalidate>Cancelar</button><button value="si" id="dsi" class="fuerte"></button></menu></form></dialog>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,14 @@
+name: vectortunich
+services:
+  vectortunich:
+    build:
+      context: .
+      args:
+        TORCH_INDEX: https://download.pytorch.org/whl/cpu        # compose.gpu.yml lo cambia por la version con CUDA
+    image: vectortunich:0.1.2
+    container_name: vectortunich
+    restart: unless-stopped
+    ports: ["${PUERTO:-8097}:8000"]
+    volumes:
+      - ./datos:/datos                            # dibujos en proceso
+      - ${ORTOFOTOS:-./entrada}:/entrada:ro       # ortofotos del servidor, solo lectura

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+type: software
+title: "VectorTunich: semi-automated stone-by-stone plan drawing of archaeological structures from photogrammetric orthomosaics"
+authors:
+  - family-names: Barajas Castro
+    given-names: Anuar
+version: 0.1.2
+date-released: 2026-12-23
+license: AGPL-3.0-only
+repository-code: https://github.com/Anuar-Bar/VectorTunich
+keywords:
+  - archaeology
+  - photogrammetry
+  - orthomosaic
+  - stone segmentation
+  - archaeological drawing
+  - Segment Anything
+references:
+  - type: article
+    title: "SAM 2: Segment Anything in Images and Videos"
+    authors:
+      - family-names: Ravi
+        given-names: Nikhila
+      - name: et al.
+    year: 2024
+    url: https://arxiv.org/abs/2408.00714

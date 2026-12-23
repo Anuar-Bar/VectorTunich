@@ -1,0 +1,9 @@
+datos
+entrada
+**/__pycache__
+*.md
+.docker
+.git
+.github
+pruebas
+modelos

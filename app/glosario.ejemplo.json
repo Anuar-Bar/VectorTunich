@@ -1,0 +1,8 @@
+{
+ "codigos": [
+  {"codigo": "MURO", "nombre": "piedra de muro", "color": 1, "grosor": 9, "uso": "muro"},
+  {"codigo": "RELLENO", "nombre": "piedra de relleno", "color": 8, "grosor": 5, "uso": "relleno"},
+  {"codigo": "CUADRO", "nombre": "cuadro excavado", "color": 3, "grosor": 5, "uso": "cuadro"},
+  {"codigo": "CUADRICULA", "nombre": "cuadrícula UTM", "color": 9, "grosor": 0, "uso": "reticula"}
+ ]
+}

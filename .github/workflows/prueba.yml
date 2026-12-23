@@ -1,0 +1,16 @@
+# Construye la imagen desde cero en un equipo limpio (sin GPU) y corre la prueba completa
+name: Prueba de instalación
+on:
+  push: {branches: [main], paths-ignore: ['*.md']}
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  instalar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build --wait --wait-timeout 180
+      - run: docker compose exec -T vectortunich python - < pruebas/humo.py
+      - if: failure()
+        run: docker compose logs
